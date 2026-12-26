@@ -35,14 +35,13 @@ public class VehiculoController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Valid
     @PostMapping("/api/vehiculos")
     public ResponseEntity<Vehiculo> crearVehiculo(@Valid @RequestBody Vehiculo vehiculo){
         return ResponseEntity.status(HttpStatus.CREATED).body(vehiculoRepository.save(vehiculo));
     }
 
     @PutMapping("/api/vehiculos/{id}")
-    public ResponseEntity<Vehiculo> actualizarVehiculo(@RequestBody Vehiculo vehiculoNuevo, @PathVariable Long id){
+    public ResponseEntity<Vehiculo> actualizarVehiculo(@Valid @RequestBody Vehiculo vehiculoNuevo, @PathVariable Long id){
         Optional<Vehiculo> vehiculo = vehiculoRepository.findById(id);
         if (vehiculo.isPresent()) {
             vehiculo.get().setMatricula(vehiculoNuevo.getMatricula());

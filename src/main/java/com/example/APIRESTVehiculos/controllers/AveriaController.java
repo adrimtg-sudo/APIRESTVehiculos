@@ -66,7 +66,7 @@ public class AveriaController {
     }
 
     @PutMapping("/api/averias/{id}")
-    public ResponseEntity<Averia> actualizarAveria(@RequestBody Averia nuevaAveria, @PathVariable Long id){
+    public ResponseEntity<Averia> actualizarAveria(@Valid @RequestBody Averia nuevaAveria, @PathVariable Long id){
         Optional<Averia> averia = averiaRepository.findById(id);
         if (averia.isPresent()) {
             averia.get().setDescripcion(nuevaAveria.getDescripcion());

@@ -24,7 +24,7 @@ public class Vehiculo {
     private Long id;
 
     @NotBlank(message = "La matrícula es obligatoria")
-    @Pattern(regexp = "\\d{4}[A-Z]{3}]", message = "Formato de matrícula no válido")
+    @Pattern(regexp = "\\d{4}[A-Z]{3}", message = "Formato de matrícula no válido")
     private String matricula;
 
     @NotBlank(message = "El modelo es obligatorio")

@@ -63,7 +63,7 @@ public class AuthController {
         usuario.setEmail(registerRequest.email());
         usuario.setPassword(passwordEncoder.encode(registerRequest.password()));  // Cifrar password
         usuario.setNombre(registerRequest.nombre());
-        usuario.setApellidos(registerRequest.apellido());
+        usuario.setApellidos(registerRequest.apellidos());
         usuario.setRoles("ROLE_USER");  // Rol por defecto
         usuario.setEnabled(true);
 

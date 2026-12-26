@@ -63,7 +63,7 @@ public class SecurityConfig {
         // Valida la firma con la clave secreta
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtService.getSecretKey()).build();
         // Valida además la expiración y que el token lo haya emitido nuestra API
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("gestion-centro-api"));
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("gestion-taller-api"));
         return decoder;
     }
 

@@ -16,8 +16,8 @@ public record RegisterRequest(
         @NotBlank(message = "Debe introducir un nombre")
         String nombre,
 
-        @NotBlank(message = "Debe introducir un apellido")
-        String apellido
+        @NotBlank(message = "Debe introducir los apellidos")
+        String apellidos
 
 
 
