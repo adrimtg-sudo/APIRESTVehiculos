@@ -4,6 +4,7 @@ import com.example.APIRESTVehiculos.entities.Averia;
 import com.example.APIRESTVehiculos.entities.Vehiculo;
 import com.example.APIRESTVehiculos.repositories.AveriaRepository;
 import com.example.APIRESTVehiculos.repositories.VehiculoRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,8 +35,9 @@ public class VehiculoController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    @Valid
     @PostMapping("/api/vehiculos")
-    public ResponseEntity<Vehiculo> crearVehiculo(@RequestBody Vehiculo vehiculo){
+    public ResponseEntity<Vehiculo> crearVehiculo(@Valid @RequestBody Vehiculo vehiculo){
         return ResponseEntity.status(HttpStatus.CREATED).body(vehiculoRepository.save(vehiculo));
     }
 

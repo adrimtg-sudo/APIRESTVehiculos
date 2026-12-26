@@ -1,6 +1,9 @@
 package com.example.APIRESTVehiculos.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -23,6 +26,8 @@ public class Averia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "La avería debe tener una descripción")
+    @Size(max = 255, message = "El límite de carácteres por descripcion es de 255")
     private String descripcion;
     private LocalDateTime fechaCreacion;
     private LocalDateTime fechaUltimaActualizacion;

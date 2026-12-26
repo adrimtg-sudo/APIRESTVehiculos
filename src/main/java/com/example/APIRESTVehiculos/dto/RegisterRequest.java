@@ -11,7 +11,15 @@ public record RegisterRequest(
 
         @NotBlank(message = "La contraseña es obligatoria")
         @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
-        String password
+        String password,
+
+        @NotBlank(message = "Debe introducir un nombre")
+        String nombre,
+
+        @NotBlank(message = "Debe introducir un apellido")
+        String apellido
+
+
 
 )
 {}

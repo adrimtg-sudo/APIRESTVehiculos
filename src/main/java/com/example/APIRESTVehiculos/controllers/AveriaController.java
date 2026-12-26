@@ -6,6 +6,7 @@ import com.example.APIRESTVehiculos.entities.Vehiculo;
 import com.example.APIRESTVehiculos.repositories.AveriaRepository;
 import com.example.APIRESTVehiculos.repositories.UsuarioRepository;
 import com.example.APIRESTVehiculos.repositories.VehiculoRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +42,7 @@ public class AveriaController {
     }
 
     @PostMapping("/api/averias")
-    public ResponseEntity<Averia> crearAveria(@RequestBody Averia nuevaAveria, Authentication authentication){
+    public ResponseEntity<Averia> crearAveria(@Valid @RequestBody Averia nuevaAveria, Authentication authentication){
         String email = authentication.getName();
 
         Usuario usuario = usuarioRepository.findByEmail(email)
