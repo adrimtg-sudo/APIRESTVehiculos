@@ -7,6 +7,7 @@ import com.example.APIRESTVehiculos.repositories.VehiculoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,6 +53,7 @@ public class VehiculoController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/api/vehiculos/{id}")
     public ResponseEntity<Void> borrarVehiculo(@PathVariable Long id){
         Optional<Vehiculo> vehiculo = vehiculoRepository.findById(id);

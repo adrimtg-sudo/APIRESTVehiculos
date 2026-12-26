@@ -1,15 +1,14 @@
 package com.example.APIRESTVehiculos.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "averias")
 public class Averia {
@@ -34,6 +33,10 @@ public class Averia {
     @ManyToOne
     @JoinColumn(nullable = false)
     private Vehiculo vehiculo;
+
+    @ManyToOne
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     @PrePersist
     public void fechaCreacion(){
